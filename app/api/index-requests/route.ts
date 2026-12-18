@@ -32,6 +32,7 @@ export async function POST(request: Request) {
       method: 'POST',
       headers: { 'content-type': 'application/json', accept: 'application/json' },
       body: JSON.stringify({ query: ANILIST_LOOKUP, variables: { id: providerId } }),
+      signal: AbortSignal.timeout(8000),
       cache: 'no-store',
     });
     if (!lookup.ok) return NextResponse.json({ error: 'AniList could not verify this title. Try again later.' }, { status: 502 });

@@ -21,7 +21,9 @@ export async function POST(request: Request) {
     const response = await fetch(webhookUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
+      signal: AbortSignal.timeout(10000),
       body: JSON.stringify({
+        allowed_mentions: { parse: [] },
         embeds: [{
           title: 'FandomRates private correction request',
           description: 'Review this lead as unverified input. Do not publish identifiers or mobilize users.',

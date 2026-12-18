@@ -26,6 +26,7 @@ export async function GET(request: Request) {
       method: 'POST',
       headers: { 'content-type': 'application/json', accept: 'application/json' },
       body: JSON.stringify({ query: ANILIST_QUERY, variables: { search: value } }),
+      signal: AbortSignal.timeout(8000),
       cache: 'no-store',
     });
     if (!response.ok) return NextResponse.json({ results: [], unavailable: true }, { status: 200, headers: { 'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=600' } });
